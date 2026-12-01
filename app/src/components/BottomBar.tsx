@@ -79,6 +79,7 @@ type MenuItem = {
   icon: { src: string }
   label: string
   primary?: boolean
+  exact?: boolean
 }
 
 // 技書博15はサークル情報が未公開のため、サークル・頒布物は技書博14への導線にする
@@ -92,6 +93,7 @@ const useMenuItems = (): MenuItem[] => {
       href: eventId === 'gishohaku15' ? '/' : `/${eventId}`,
       icon: home,
       label: 'ホーム',
+      exact: true,
     },
     {
       key: 'circles',
@@ -118,8 +120,11 @@ const useMenuItems = (): MenuItem[] => {
 const useIsActive = () => {
   const { asPath } = useRouter()
   const path = asPath.split(/[?#]/)[0].replace(/\/$/, '') || '/'
-  return (href: string) =>
-    href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`)
+  // ホームは `/gishohaku14` のように他のページの先頭と一致するため、完全一致だけにする
+  return (href: string, exact = false) =>
+    exact || href === '/'
+      ? path === href || /^\/gishohaku\d+$/.test(path)
+      : path === href || path.startsWith(`${href}/`)
 }
 
 // スマホ幅: 下部タブ
@@ -156,8 +161,8 @@ const BottomBar = () => {
             <Link
               key={it.key}
               href={it.href}
-              css={[item, isActive(it.href) && itemActive, it.primary && itemPrimary]}
-              aria-current={isActive(it.href) ? 'page' : undefined}>
+              css={[item, isActive(it.href, it.exact) && itemActive, it.primary && itemPrimary]}
+              aria-current={isActive(it.href, it.exact) ? 'page' : undefined}>
               <img src={it.icon.src} width={28} css={icon} />
               <div css={label}>{it.label}</div>
             </Link>
@@ -207,7 +212,7 @@ const SideMenu = () => {
         <Link
           key={it.key}
           href={it.href}
-          aria-current={isActive(it.href) ? 'page' : undefined}
+          aria-current={isActive(it.href, it.exact) ? 'page' : undefined}
           css={css`
             display: flex;
             align-items: center;
@@ -222,7 +227,7 @@ const SideMenu = () => {
             &:focus {
               background-color: #f7f8fa;
             }
-            ${isActive(it.href) ? 'background-color: #e3ecf8;' : ''}
+            ${isActive(it.href, it.exact) ? 'background-color: #e3ecf8;' : ''}
             ${it.primary
               ? `background-color: ${colors.primaryDarker}; color: white; &:hover, &:focus { background-color: #1a3d73; } img { filter: brightness(0) invert(1); }`
               : ''}
