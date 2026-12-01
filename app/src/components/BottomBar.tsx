@@ -48,7 +48,7 @@ const itemActive = css`
 // 一番押してほしいタブ(サークル)
 const itemPrimary = css`
   background-color: ${colors.primaryDarker};
-  border-top-color: #17376a;
+  border-top-color: ${colors.primaryDarker};
   color: white;
   &:hover,
   &:focus {
