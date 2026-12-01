@@ -48,7 +48,9 @@ const itemActive = css`
 // 一番押してほしいタブ(サークル)
 const itemPrimary = css`
   background-color: ${colors.primaryDarker};
-  border-top-color: ${colors.primaryDarker};
+  /* 枠線は画素に合わせて描かれ、背景の端のにじみと差が出て線に見えるため、余白で高さを合わせる */
+  border-top-width: 0;
+  padding-top: 13px;
   color: white;
   &:hover,
   &:focus {
