@@ -28,8 +28,11 @@ const Layout: FCC<any> = (props) => {
             font-size: 15px;
             color: #444;
             background-color: #f7f8fa;
-            /* For BottomBar */
+            /* For BottomBar(PC幅では右側メニューになるため不要) */
             margin-bottom: 76px;
+            @media screen and (min-width: 980px) {
+              margin-bottom: 0;
+            }
             /* Sheetの実装とぶつかるためのimportant */
             padding-top: ${headerHeight}px !important;
           }

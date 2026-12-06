@@ -166,6 +166,28 @@ const Hero = () => (
         <LinkButton href="https://gishohaku.connpass.com/event/402867/">
           技書博15にサークル参加する
         </LinkButton>
+        <a
+          href="/gishohaku14/circles"
+          css={css`
+            font-size: 16px;
+            font-weight: bold;
+            padding: 12px 16px;
+            display: block;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 8px 0 0;
+            min-width: 200px;
+            max-width: 320px;
+            text-align: center;
+            background-color: #364493;
+            border: 2px solid #364493;
+            color: white !important;
+            &:hover {
+              background-color: #2a3575;
+            }
+          `}>
+          技書博14のサークルを見る →
+        </a>
       </div>
     </div>
   </div>
